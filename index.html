@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>DayOS</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Banner -->
+  <div id="banner" class="banner">Wind down in 30 minutes — start your evening routine.</div>
+
+  <div class="container">
+
+    <!-- ─── Setup Screen ─────────────────────────────── -->
+    <div id="screen-setup" class="screen">
+      <div class="header">
+        <h1>DayOS</h1>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Welcome — Set Up Your Profile</div>
+
+        <label for="setup-key">Claude API Key</label>
+        <input type="password" id="setup-key" placeholder="sk-ant-...">
+
+        <label for="setup-reading">Reading (minutes per day)</label>
+        <input type="number" id="setup-reading" value="30" min="0" max="240">
+
+        <label for="setup-grooming">Grooming (minutes per day)</label>
+        <input type="number" id="setup-grooming" value="20" min="0" max="120">
+      </div>
+
+      <p class="text-dim text-sm text-center mb-12">You can add shifts/classes in Settings after setup.</p>
+
+      <div id="setup-error" class="error-msg"></div>
+
+      <button id="setup-save" class="btn btn-primary mt-auto">Save &amp; Continue</button>
+    </div>
+
+    <!-- ─── Build Screen ─────────────────────────────── -->
+    <div id="screen-build" class="screen">
+      <div class="header">
+        <h1>DayOS</h1>
+        <div class="header-actions">
+          <button id="btn-settings-build" class="icon-btn" aria-label="Settings">&#9881;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Build Your Day</div>
+
+        <label for="build-wake">What time did you wake up?</label>
+        <input type="time" id="build-wake" value="08:00">
+
+        <label for="build-tomorrow-wake">What time do you need to wake up tomorrow?</label>
+        <input type="time" id="build-tomorrow-wake" value="08:00">
+      </div>
+
+      <div id="build-error" class="error-msg"></div>
+
+      <button id="build-go" class="btn btn-primary mt-auto">Build My Day</button>
+    </div>
+
+    <!-- ─── Loading Screen ───────────────────────────── -->
+    <div id="screen-loading" class="screen">
+      <div class="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Building your schedule...</div>
+      </div>
+    </div>
+
+    <!-- ─── Block View ───────────────────────────────── -->
+    <div id="screen-block" class="screen">
+      <div class="header">
+        <h1>DayOS</h1>
+        <div class="header-actions">
+          <button id="btn-settings-block" class="icon-btn" aria-label="Settings">&#9881;</button>
+        </div>
+      </div>
+
+      <div class="block-display">
+        <div class="block-emoji"></div>
+        <div class="block-name"></div>
+        <div class="block-time-range"></div>
+        <div class="block-timer"></div>
+        <div class="block-progress"><div class="block-progress-fill"></div></div>
+      </div>
+
+      <button id="btn-done" class="btn btn-done mb-8">Done &#10003;</button>
+      <button id="btn-see-day" class="btn btn-ghost">See full day</button>
+    </div>
+
+    <!-- ─── Full Day View ────────────────────────────── -->
+    <div id="screen-day" class="screen">
+      <div class="header">
+        <h1>Full Day</h1>
+        <div class="header-actions">
+          <button id="btn-settings-day" class="icon-btn" aria-label="Settings">&#9881;</button>
+        </div>
+      </div>
+
+      <ul id="day-list" class="day-list"></ul>
+
+      <button id="btn-back-block" class="btn btn-ghost mt-auto">Back to current block</button>
+    </div>
+
+    <!-- ─── Settings Screen ──────────────────────────── -->
+    <div id="screen-settings" class="screen">
+      <div class="header">
+        <h1>Settings</h1>
+        <div class="header-actions">
+          <button id="btn-settings-back" class="icon-btn" aria-label="Back">&larr;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">API Key</div>
+        <label for="set-key">Claude API Key</label>
+        <input type="password" id="set-key" placeholder="sk-ant-...">
+      </div>
+
+      <div class="card">
+        <div class="card-title">Optional Blocks</div>
+        <label for="set-reading">Reading (minutes)</label>
+        <input type="number" id="set-reading" value="30" min="0" max="240">
+        <label for="set-grooming">Grooming (minutes)</label>
+        <input type="number" id="set-grooming" value="20" min="0" max="120">
+      </div>
+
+      <div class="card">
+        <div class="card-title">Weekly Schedule (Shifts &amp; Classes)</div>
+        <div id="sched-list"></div>
+
+        <div class="schedule-add" style="margin-top:12px">
+          <select id="sched-day">
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+          </select>
+          <input type="text" id="sched-name" placeholder="Name">
+          <input type="time" id="sched-start" placeholder="Start">
+        </div>
+        <div class="schedule-add" style="margin-top:4px">
+          <input type="time" id="sched-end" placeholder="End" style="grid-column: 1 / 3">
+          <button id="sched-add-btn" class="btn btn-primary btn-sm">Add</button>
+        </div>
+      </div>
+
+      <div id="set-error" class="error-msg"></div>
+
+      <button id="set-save" class="btn btn-primary mb-8">Save Settings</button>
+      <button id="set-reset" class="btn btn-danger btn-sm" style="width:100%">Reset Today's Schedule</button>
+    </div>
+
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
